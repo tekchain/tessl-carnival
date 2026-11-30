@@ -3,6 +3,7 @@ import {
   boothInReach,
   canStand,
   createCat,
+  createSnow,
   createVisitors,
   createWalker,
   findPath,
@@ -15,6 +16,7 @@ import {
   toScreen,
   toTile,
   updateCat,
+  updateSnow,
   updateVisitor,
   walk,
 } from './world';
@@ -197,5 +199,28 @@ describe('the cat', () => {
     }
     expect(cat.stride).toBeGreaterThan(0);
     expect(onGrass).toBe(true);
+  });
+});
+
+describe('the snow', () => {
+  it('keeps falling forever, coming back in at the top', () => {
+    const random = seededRandom(3);
+    const snow = createSnow(40, random);
+    const start = snow.map((f) => f.y);
+    let wrapped = 0;
+    for (let i = 0; i < 30 * 60; i++) {
+      const before = snow.map((f) => f.y);
+      updateSnow(snow, 1 / 30, random);
+      snow.forEach((f, j) => {
+        expect(f.y).toBeGreaterThanOrEqual(0);
+        expect(f.y).toBeLessThanOrEqual(1);
+        expect(f.x).toBeGreaterThanOrEqual(0);
+        expect(f.x).toBeLessThan(1);
+        if (f.y < before[j]) wrapped++;
+      });
+    }
+    expect(snow).toHaveLength(40);
+    expect(wrapped).toBeGreaterThan(40);
+    expect(snow.map((f) => f.y)).not.toEqual(start);
   });
 });

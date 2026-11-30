@@ -13,6 +13,7 @@ import {
   drawField,
   drawGroundLayer,
   drawProp,
+  drawSnowflake,
   drawWalker,
   groundBounds,
   HORIZON,
@@ -28,6 +29,7 @@ import {
 import {
   boothInReach,
   createCat,
+  createSnow,
   createVisitors,
   createWalker,
   findPath,
@@ -40,6 +42,7 @@ import {
   toScreen,
   toTile,
   updateCat,
+  updateSnow,
   updateVisitor,
   walk,
   type BoothSlot,
@@ -111,6 +114,7 @@ export function startMidway(canvas: HTMLCanvasElement, options: MidwayOptions): 
     size: 0.7 + Math.random() * 0.6,
     speed: 3 + Math.random() * 4,
   }));
+  const snow = createSnow(90, Math.random);
   const floaters: Floater[] = [];
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let nextFloater = 2;
@@ -389,6 +393,14 @@ export function startMidway(canvas: HTMLCanvasElement, options: MidwayOptions): 
     drawBunting(ctx, map, t, visible);
     drawFloaters(ctx, floaters);
 
+    // Blood red snow falling in front of everything.
+    ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, 0, 0);
+    for (const flake of snow) {
+      const x = flake.x * view.w + Math.sin(flake.phase) * 6;
+      const y = flake.y * (view.h + 20) - 10;
+      drawSnowflake(ctx, x, y, flake.size, flake.phase * 0.3);
+    }
+
     // The prompt over the booth in reach, at full resolution.
     if (inReach?.gameId) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -441,6 +453,7 @@ export function startMidway(canvas: HTMLCanvasElement, options: MidwayOptions): 
     }
 
     updateFloaters(dt);
+    if (!calm) updateSnow(snow, dt, Math.random);
     updateCamera(dt);
     draw(time / 1000);
     frame = requestAnimationFrame(loop);

@@ -1778,6 +1778,31 @@ export function drawCloud(ctx: Ctx, x: number, y: number, size: number) {
   ctx.fill();
 }
 
+/** A six-armed snowflake, blood red for Halloween. */
+export function drawSnowflake(ctx: Ctx, x: number, y: number, size: number, spin: number) {
+  oval(ctx, x, y, size * 0.9, size * 0.9, palette.snowGlow);
+  ctx.strokeStyle = palette.snow;
+  ctx.lineWidth = Math.max(0.5, size * 0.22);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = spin + (i * Math.PI) / 3;
+    const dx = Math.cos(a);
+    const dy = Math.sin(a);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx * size, y + dy * size);
+    // A little V near the tip of each arm.
+    const bx = x + dx * size * 0.6;
+    const by = y + dy * size * 0.6;
+    for (const side of [-1, 1]) {
+      const b = a + side * 0.7;
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(b) * size * 0.35, by + Math.sin(b) * size * 0.35);
+    }
+  }
+  ctx.stroke();
+}
+
 export interface Floater {
   x: number;
   y: number;

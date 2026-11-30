@@ -51,6 +51,8 @@ export const palette = {
   catFur: '#e8913a',
   catStripe: '#b9631f',
   catNose: '#f59ac0',
+  snow: '#b3001b',
+  snowGlow: 'rgba(120, 0, 16, 0.35)',
 
   skins: ['#f1c27d', '#c68642', '#8d5524', '#e0ac69', '#ffdbac'],
   hairs: ['#3b2219', '#1b1035', '#a55728', '#e6c35c', '#6b4429'],
