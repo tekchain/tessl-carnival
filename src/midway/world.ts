@@ -11,6 +11,7 @@ export const TILE_H = 16;
 
 export const WALK_SPEED = 4.2;
 export const VISITOR_SPEED = 1.6;
+export const CAT_SPEED = 2.4;
 export const WALKER_RADIUS = 0.3;
 /** How close, in tiles, the player must stand to a booth to play it. */
 export const BOOTH_REACH = 1.1;
@@ -501,9 +502,10 @@ export function updateVisitor(
   dt: number,
   random: () => number,
   tiles = strollTiles(map),
+  speed = VISITOR_SPEED,
 ) {
   if (visitor.path.length > 0) {
-    if (followPath(visitor, dt, VISITOR_SPEED)) visitor.rest = 1 + random() * 4;
+    if (followPath(visitor, dt, speed)) visitor.rest = 1 + random() * 4;
     return;
   }
   visitor.walking = false;
@@ -512,4 +514,29 @@ export function updateVisitor(
   const tile = tiles[Math.floor(random() * tiles.length)];
   visitor.path = findPath(map, visitor, tile) ?? [];
   visitor.rest = 1;
+}
+
+/** Every open tile, grass included: the cat goes wherever it likes. */
+export function roamTiles(map: MidwayMap): Point[] {
+  const tiles: Point[] = [];
+  for (let y = 0; y < map.height; y++) {
+    for (let x = 0; x < map.width; x++) if (!isBlocked(map, x, y)) tiles.push({ x, y });
+  }
+  return tiles;
+}
+
+/** The midway's cat: it naps a while, then trots off anywhere it can reach. */
+export function createCat(map: MidwayMap, random: () => number): Visitor {
+  const [cat] = createVisitors(map, 1, random);
+  return cat;
+}
+
+export function updateCat(
+  map: MidwayMap,
+  cat: Visitor,
+  dt: number,
+  random: () => number,
+  tiles = roamTiles(map),
+) {
+  updateVisitor(map, cat, dt, random, tiles, CAT_SPEED);
 }

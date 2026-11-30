@@ -6,6 +6,7 @@ import {
   drawArch,
   drawBooth,
   drawBunting,
+  drawCat,
   drawCloud,
   drawFloaters,
   drawFrontHedge,
@@ -26,6 +27,7 @@ import {
 } from './render';
 import {
   boothInReach,
+  createCat,
   createVisitors,
   createWalker,
   findPath,
@@ -33,9 +35,11 @@ import {
   inputDirection,
   layoutMidway,
   pathToBooth,
+  roamTiles,
   strollTiles,
   toScreen,
   toTile,
+  updateCat,
   updateVisitor,
   walk,
   type BoothSlot,
@@ -99,6 +103,8 @@ export function startMidway(canvas: HTMLCanvasElement, options: MidwayOptions): 
   ];
   const strolls = strollTiles(map);
   const visitors = createVisitors(map, 9, Math.random);
+  const roams = roamTiles(map);
+  const cat = createCat(map, Math.random);
   const clouds: Cloud[] = Array.from({ length: 9 }, (_, i) => ({
     x: i / 9 + Math.random() * 0.08,
     y: Math.random(),
@@ -355,6 +361,11 @@ export function startMidway(canvas: HTMLCanvasElement, options: MidwayOptions): 
         draw: () => drawWalker(ctx, v, visitorLook(v.look)),
       })),
       {
+        depth: cat.x + cat.y,
+        box: walkerBox(cat),
+        draw: () => drawCat(ctx, cat),
+      },
+      {
         depth: playerDepth,
         box: walkerBox(player),
         draw: () => drawWalker(ctx, player, PLAYER_LOOK, true, t),
@@ -421,6 +432,7 @@ export function startMidway(canvas: HTMLCanvasElement, options: MidwayOptions): 
     else player.walking = false;
 
     for (const visitor of visitors) updateVisitor(map, visitor, dt, Math.random, strolls);
+    updateCat(map, cat, dt, Math.random, roams);
 
     const reach = boothInReach(map, player);
     if (reach !== inReach) {

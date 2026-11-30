@@ -1627,6 +1627,76 @@ export function drawWalker(ctx: Ctx, walker: Walker, look: Look, player = false,
   });
 }
 
+/** The midway's ginger cat, about knee high to a visitor. */
+export function drawCat(ctx: Ctx, cat: Walker) {
+  const p = toScreen(cat.x, cat.y);
+  const x = p.x;
+  const y = p.y;
+  const dir = cat.flipped ? -1 : 1;
+  const step = cat.walking ? Math.sin(cat.stride * Math.PI * 4) : 0;
+  oval(ctx, x, y, 5, 1.8, palette.shadow);
+  // The tail curls up behind.
+  ctx.strokeStyle = palette.catFur;
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x - dir * 4, y - 4);
+  ctx.quadraticCurveTo(x - dir * 8, y - 6, x - dir * 7, y - 10 - step);
+  ctx.stroke();
+  for (const [lx, swing] of [
+    [-2.5, step],
+    [2.5, -step],
+  ]) {
+    stroke(
+      ctx,
+      [
+        [x + dir * lx, y - 3],
+        [x + dir * (lx + swing), y - 0.5],
+      ],
+      palette.catFur,
+      1.4,
+    );
+  }
+  oval(ctx, x, y - 4.5, 5, 2.8, palette.catFur);
+  stroke(
+    ctx,
+    [
+      [x - 1, y - 7],
+      [x - 1.5, y - 2.5],
+    ],
+    palette.catStripe,
+    0.8,
+  );
+  stroke(
+    ctx,
+    [
+      [x + 1, y - 7],
+      [x + 0.5, y - 2.5],
+    ],
+    palette.catStripe,
+    0.8,
+  );
+  const hx = x + dir * 4.5;
+  const hy = y - 7.5;
+  for (const ear of [-1, 1]) {
+    poly(
+      ctx,
+      [
+        [hx + ear * 2.8, hy - 1],
+        [hx + ear * 2.6, hy - 4.6],
+        [hx + ear * 0.6, hy - 2.4],
+      ],
+      palette.catFur,
+    );
+  }
+  oval(ctx, hx, hy, 3, 2.6, palette.catFur);
+  if (cat.facing !== 'back') {
+    oval(ctx, hx - 1.1 + dir * 0.4, hy - 0.4, 0.45, 0.6, palette.ink);
+    oval(ctx, hx + 1.1 + dir * 0.4, hy - 0.4, 0.45, 0.6, palette.ink);
+    oval(ctx, hx + dir * 0.4, hy + 0.8, 0.5, 0.35, palette.catNose);
+  }
+}
+
 // ── The gate ──────────────────────────────────────────────────────────────
 
 const ARCH_HEIGHT = 58;
