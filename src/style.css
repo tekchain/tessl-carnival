@@ -10,6 +10,7 @@ body {
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-family);
+  letter-spacing: 0.02em;
 }
 
 a {
@@ -24,6 +25,9 @@ a {
     var(--color-stripeA) 0 48px,
     var(--color-stripeB) 48px 96px
   );
+  background-size: 96px 100%;
+  animation: awning-slide 2.4s linear infinite;
+  filter: drop-shadow(0 0 12px var(--color-stripeA));
   clip-path: polygon(
     0 0,
     100% 0,
@@ -56,10 +60,52 @@ a {
   padding: 6px 18px;
   border-radius: var(--radius);
   background: var(--color-background);
+  border: 3px solid var(--color-stripeB);
   color: var(--color-accent);
-  font-size: 28px;
+  font-size: 32px;
   font-weight: bold;
+  letter-spacing: 0.12em;
   text-decoration: none;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 6px var(--color-accent),
+    0 0 18px var(--color-stripeA),
+    0 0 36px var(--color-stripeA);
+  box-shadow:
+    0 0 14px var(--color-stripeB),
+    inset 0 0 14px var(--color-stripeB);
+  animation: neon-flicker 4s infinite;
+}
+
+@keyframes awning-slide {
+  to {
+    background-position: 96px 0;
+  }
+}
+
+@keyframes neon-flicker {
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes neon-pulse {
+  50% {
+    box-shadow:
+      0 0 22px var(--color-stripeA),
+      0 0 44px var(--color-stripeB);
+  }
 }
 
 main {
@@ -102,9 +148,12 @@ body[data-view='midway'] main {
 .booth-card {
   position: absolute;
   margin: 0;
-  border: 2px solid var(--color-accent);
+  border: 2px solid var(--color-stripeB);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  box-shadow:
+    0 0 10px var(--color-stripeB),
+    inset 0 0 10px color-mix(in srgb, var(--color-stripeB) 40%, transparent);
 }
 
 .midway-help {
@@ -163,9 +212,10 @@ kbd {
 
 .midway-guide h2 {
   margin: 0 0 6px;
-  color: var(--color-muted);
+  color: var(--color-stripeA);
   font-size: 12px;
   letter-spacing: 0.08em;
+  text-shadow: 0 0 8px var(--color-stripeA);
   text-transform: uppercase;
 }
 
@@ -188,6 +238,7 @@ kbd {
 .midway-guide a:hover .name,
 .midway-guide a:focus-visible .name {
   color: var(--color-accent);
+  text-shadow: 0 0 8px var(--color-accent);
 }
 
 .midway-guide .best {
@@ -200,8 +251,12 @@ kbd {
   left: 50%;
   width: min(360px, calc(100% - 32px));
   padding: 16px 20px;
+  border-color: var(--color-stripeA);
   transform: translateX(-50%);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  box-shadow:
+    0 0 16px var(--color-stripeA),
+    0 0 32px var(--color-stripeB);
+  animation: neon-pulse 1.6s ease-in-out infinite;
 }
 
 .booth-card[hidden] {
@@ -211,10 +266,15 @@ kbd {
 .booth-card.closed {
   border-color: var(--color-muted);
   box-shadow: none;
+  animation: none;
 }
 
 .booth-card h2 {
   margin: 0 0 6px;
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--color-accent);
 }
 
 .booth-card .description {
@@ -238,7 +298,20 @@ kbd {
   background: var(--color-accent);
   color: var(--color-background);
   font-weight: bold;
+  letter-spacing: 0.08em;
   text-decoration: none;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 12px var(--color-accent),
+    0 0 28px var(--color-stripeA);
+}
+
+.play:hover,
+.play:focus-visible {
+  background: var(--color-stripeB);
+  box-shadow:
+    0 0 16px var(--color-stripeB),
+    0 0 36px var(--color-stripeB);
 }
 
 .play[hidden] {
@@ -262,6 +335,12 @@ kbd {
 
 .game-header h1 {
   margin: 0;
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px var(--color-accent),
+    0 0 24px var(--color-stripeA);
 }
 
 .game canvas {
@@ -269,6 +348,17 @@ kbd {
   width: 100%;
   height: auto;
   border-radius: var(--radius);
+  box-shadow:
+    0 0 18px var(--color-stripeA),
+    0 0 40px color-mix(in srgb, var(--color-stripeB) 60%, transparent);
   cursor: crosshair;
   touch-action: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awning,
+  .brand,
+  .booth-card {
+    animation: none;
+  }
 }
