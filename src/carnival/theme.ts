@@ -1,22 +1,22 @@
 /**
- * The carnival's colours, fonts and sizes. Games draw with these rather than
+ * The carnival's colours, fonts and sizes: hot neon on a midnight sky. Games draw with these rather than
  * their own values, so every booth on the midway looks like it belongs.
  */
 export const theme = {
   colors: {
-    background: '#1b1035',
-    surface: '#2a1a52',
-    text: '#fff8e7',
-    muted: '#b9a9d9',
-    accent: '#ffcc33',
-    danger: '#ff5a5f',
-    stripeA: '#e63946',
-    stripeB: '#fff8e7',
-    water: '#5ec8f2',
-    wood: '#8a5a3b',
+    background: '#0a0014',
+    surface: '#1d0038',
+    text: '#fdfaff',
+    muted: '#c8a2ff',
+    accent: '#faff00',
+    danger: '#ff2079',
+    stripeA: '#ff00e6',
+    stripeB: '#00f0ff',
+    water: '#4d7cff',
+    wood: '#5a1e8c',
   },
   font: {
-    family: '"Trebuchet MS", "Segoe UI", system-ui, sans-serif',
+    family: 'Impact, "Arial Black", "Trebuchet MS", "Segoe UI", system-ui, sans-serif',
     small: 14,
     body: 18,
     title: 32,
@@ -28,7 +28,7 @@ export const theme = {
   },
 } as const;
 
-/** Canvas font string, e.g. canvasFont('title') → 'bold 32px "Trebuchet MS", …'. */
+/** Canvas font string, e.g. canvasFont('title') → 'bold 32px Impact, …'. */
 export function canvasFont(size: 'small' | 'body' | 'title', weight: 'normal' | 'bold' = 'normal') {
   return `${weight} ${theme.font[size]}px ${theme.font.family}`;
 }
