@@ -540,3 +540,36 @@ export function updateCat(
 ) {
   updateVisitor(map, cat, dt, random, tiles, CAT_SPEED);
 }
+
+/** A snowflake, placed as a fraction of the view so it fills any screen size. */
+export interface Snowflake {
+  x: number;
+  y: number;
+  size: number;
+  /** How far it falls each second, as a fraction of the view's height. */
+  speed: number;
+  /** Where it is in its side to side sway, and its spin, in radians. */
+  phase: number;
+}
+
+export function createSnow(count: number, random: () => number): Snowflake[] {
+  return Array.from({ length: count }, () => ({
+    x: random(),
+    y: random(),
+    size: 1.5 + random() * 2.5,
+    speed: 0.05 + random() * 0.07,
+    phase: random() * Math.PI * 2,
+  }));
+}
+
+/** Flakes fall forever: one that drifts off the bottom comes back in at the top. */
+export function updateSnow(flakes: Snowflake[], dt: number, random: () => number) {
+  for (const flake of flakes) {
+    flake.y += flake.speed * dt;
+    flake.phase += dt * 1.5;
+    if (flake.y > 1) {
+      flake.y -= 1;
+      flake.x = random();
+    }
+  }
+}
