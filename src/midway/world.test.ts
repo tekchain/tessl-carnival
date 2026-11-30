@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   boothInReach,
   canStand,
+  createCat,
   createVisitors,
   createWalker,
   findPath,
@@ -13,6 +14,7 @@ import {
   seededRandom,
   toScreen,
   toTile,
+  updateCat,
   updateVisitor,
   walk,
 } from './world';
@@ -179,5 +181,21 @@ describe('visitors', () => {
       expect(isBlocked(map, Math.floor(visitor.x), Math.floor(visitor.y))).toBe(false);
       expect(visitor.stride).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('the cat', () => {
+  it('roams the midway, onto the grass too, without walking into anything', () => {
+    const map = layoutMidway(['water-cannon']);
+    const random = seededRandom(7);
+    const cat = createCat(map, random);
+    let onGrass = false;
+    for (let i = 0; i < 30 * 120; i++) {
+      updateCat(map, cat, 1 / 30, random);
+      expect(isBlocked(map, Math.floor(cat.x), Math.floor(cat.y))).toBe(false);
+      if (map.ground[Math.floor(cat.y) * map.width + Math.floor(cat.x)] === 'grass') onGrass = true;
+    }
+    expect(cat.stride).toBeGreaterThan(0);
+    expect(onGrass).toBe(true);
   });
 });
